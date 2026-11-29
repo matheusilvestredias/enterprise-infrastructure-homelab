@@ -10,6 +10,12 @@
 - [x] Docker e Docker Compose
 - [x] Aplicação multicontainer com Nginx, Flask e PostgreSQL; containers em execução e endpoint `/equipamentos` respondendo (11/11/2026)
 - [x] Observação de volumes persistindo após remoção dos containers
+- [x] Templates Jinja2 com Ansible e reexecução idempotente (changed=0), registrados em 19–20/11
+- [x] Proxmox vmbr0 VLAN-aware e vmbr1 isolada criadas (novembro)
+- [x] VM102 ubuntu-server-03 criada e VM103 OPNsense iniciada
+- [x] AWS CLI 2.42.5 e autenticação AWS STS com perfil lab-aws (região us-east-1)
+- [x] Terraform 1.17.2 instalado no Ubuntu Server
+- [x] AWS Free Plan e orçamento de alerta AWS-LAB-ZERO-SPEND configurados
 - [x] Ansible Core 2.16.3 e SSH por chave para segunda VM Ubuntu Server (13/11/2026)
 - [x] Playbook Ansible de instalação do Nginx executado sem falhas; HTTP 200 OK validado
 
@@ -21,10 +27,13 @@
 - [ ] Ampliar testes e evidências do Docker Compose
 - [ ] Monitoramento de hosts e serviços (Zabbix/Prometheus/Grafana — escolha pendente)
 - [ ] Revisar e publicar playbook real e inventário sanitizado do Ansible
-- [ ] Executar/validar playbook de página HTML personalizada com Ansible
-- [ ] Confirmar idempotência e ampliar automações Ansible
-- [ ] Infraestrutura como código com Terraform
-- [ ] Integração com AWS, incluindo custos, permissões e segurança
+- [x] Executar/validar página HTML personalizada com template Jinja2 no Nginx
+- [x] Confirmar idempotência do playbook (changed=0 na reexecução observada)
+- [ ] Publicar código Ansible revisado e ampliar automações
+- [ ] Criar e validar configuração de infraestrutura como código com Terraform (instalação já realizada)
+- [ ] Concluir instalação/configuração do OPNsense e comprovar regras, NAT, roteamento e DNS
+- [ ] Projetar e provisionar serviços AWS após revisão de permissões e custos
+- [ ] Validar integração híbrida entre Proxmox e AWS (ainda não implantada)
 - [ ] Diagramas revisados e portfólio de publicações no LinkedIn
 
 ## Critério de conclusão de cada etapa
