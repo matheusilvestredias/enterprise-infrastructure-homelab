@@ -6,7 +6,7 @@
 
 Este repositório documenta a construção progressiva de um ambiente de estudo com servidor físico, **Proxmox VE**, **Ubuntu Server** e **Docker**. O objetivo é demonstrar competências práticas de administração de sistemas, troubleshooting e documentação técnica.
 
-**Status:** em desenvolvimento. **Última atualização (24/11/2026):** automação Ansible com templates Jinja2 validada, bridge isolada criada e instalação do OPNsense iniciada para segmentação de rede. A validação de roteamento, firewall e DNS entre segmentos permanece pendente.
+**Status:** em desenvolvimento. **Última atualização (29/11/2026):** documentação da segmentação de rede/OPNsense e da preparação da AWS atualizada. AWS CLI 2.42.5, Terraform 1.17.2 e autenticação AWS via perfil `lab-aws` confirmados. A infraestrutura híbrida ainda não foi interligada; testes de roteamento, firewall e DNS entre segmentos também permanecem pendentes.
 
 ## Arquitetura atual (simplificada)
 
@@ -46,7 +46,8 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - **Automação de configuração:** Ansible Core, inventário, playbooks, SSH por chave e Nginx remoto
 - **Segmentação e segurança:** OPNsense, bridges Linux, VLAN-aware, interfaces WAN/LAN
 - **Templates:** Jinja2 e idempotência Ansible
-- **Próximos estudos:** monitoramento, Terraform e integração AWS (ainda não validados neste projeto)
+- **Cloud e IaC (preparação):** AWS CLI com autenticação validada em `us-east-1`; Terraform instalado; orçamento de gastos configurado. Integração híbrida ainda pendente.
+- **Próximos estudos:** monitoramento, provisionamento seguro com Terraform, integração AWS e validação de segmentação.
 
 ## Documentação
 
@@ -61,6 +62,8 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 | [Testes de conectividade e HTTP](docs/07-validacao-conectividade-containers.md) | Ping, DNS e respostas HTTP dos containers |
 | [Aplicação Flask + PostgreSQL + Nginx](docs/08-flask-postgresql-nginx.md) | Arquitetura multicontainer, testes e próximos passos |
 | [Ansible e Nginx remoto](docs/09-ansible-nginx.md) | Automação validada em segunda VM Ubuntu e HTTP 200 OK |
+| [Segmentação e OPNsense](docs/10-segmentacao-opnsense.md) | Bridges, VM 103 e validações pendentes de firewall |
+| [AWS e infraestrutura híbrida](docs/11-aws-fundamentos-infra-hibrida.md) | CLI, autenticação, Terraform, custos e plano de integração |
 
 ## Evolução — novembro de 2026
 
@@ -79,6 +82,13 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 
 **Próximas validações:** concluir configuração das interfaces, testar conectividade entre segmentos, regras de firewall, roteamento, NAT e resolução DNS. Não há confirmação de funcionamento integral desses recursos nesta etapa.
 
+## Preparação para Cloud — 29/11/2026
+
+- AWS CLI **2.42.5**, autenticação de sessão STS comprovada e perfil `lab-aws` em `us-east-1`.
+- Terraform **1.17.2** instalado no Ubuntu Server.
+- AWS Free Plan com alerta/orçamento `AWS-LAB-ZERO-SPEND` e consulta de custo zerado em novembro no momento registrado.
+- **Não implementado:** conexão privada, VPN ou roteamento do homelab Proxmox para uma VPC na AWS.
+
 ## Como ler este projeto
 
 Cada documento separa **atividade realizada**, **verificação** e **próximas atividades**. Comandos são acompanhados de explicações, mas devem ser adaptados ao próprio ambiente antes de executar.
@@ -93,4 +103,4 @@ Projeto de estudos e portfólio técnico de **Matheus Silvestre de Oliveira Dias
 
 ---
 
-*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; future phases include monitoring, Terraform and AWS.*
+*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS CLI and Terraform prepared; future phases include monitoring, cloud provisioning and hybrid connectivity.*
