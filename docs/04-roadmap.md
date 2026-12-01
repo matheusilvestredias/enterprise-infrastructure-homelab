@@ -15,6 +15,7 @@
 - [x] VM102 ubuntu-server-03 criada e VM103 OPNsense iniciada
 - [x] AWS CLI 2.42.5 e autenticação AWS STS com perfil lab-aws (região us-east-1)
 - [x] Terraform 1.17.2 instalado no Ubuntu Server
+- [x] `terraform validate` aprovado e `terraform plan` com subnet privada 10.20.20.0/24 proposta (29/11)
 - [x] AWS Free Plan e orçamento de alerta AWS-LAB-ZERO-SPEND configurados
 - [x] Ansible Core 2.16.3 e SSH por chave para segunda VM Ubuntu Server (13/11/2026)
 - [x] Playbook Ansible de instalação do Nginx executado sem falhas; HTTP 200 OK validado
@@ -30,7 +31,8 @@
 - [x] Executar/validar página HTML personalizada com template Jinja2 no Nginx
 - [x] Confirmar idempotência do playbook (changed=0 na reexecução observada)
 - [ ] Publicar código Ansible revisado e ampliar automações
-- [ ] Criar e validar configuração de infraestrutura como código com Terraform (instalação já realizada)
+- [ ] Verificar a região efetiva do provider AWS (`us-east-1` no perfil vs `us-east-2a` no plano)
+- [ ] Executar `terraform apply` somente após revisão de custos, região e permissões; confirmar recursos criados (ainda não validado)
 - [ ] Concluir instalação/configuração do OPNsense e comprovar regras, NAT, roteamento e DNS
 - [ ] Projetar e provisionar serviços AWS após revisão de permissões e custos
 - [ ] Validar integração híbrida entre Proxmox e AWS (ainda não implantada)
