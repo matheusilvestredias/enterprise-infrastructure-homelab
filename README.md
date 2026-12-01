@@ -6,7 +6,7 @@
 
 Este repositório documenta a construção progressiva de um ambiente de estudo com servidor físico, **Proxmox VE**, **Ubuntu Server** e **Docker**. O objetivo é demonstrar competências práticas de administração de sistemas, troubleshooting e documentação técnica.
 
-**Status:** em desenvolvimento. **Última atualização (29/11/2026):** documentação da segmentação de rede/OPNsense e da preparação da AWS atualizada. AWS CLI 2.42.5, Terraform 1.17.2 e autenticação AWS via perfil `lab-aws` confirmados. A infraestrutura híbrida ainda não foi interligada; testes de roteamento, firewall e DNS entre segmentos também permanecem pendentes.
+**Status:** em desenvolvimento. **Última atualização (01/12/2026):** configuração Terraform validada com `terraform validate` e plano de criação de sub-rede AWS (10.20.20.0/24) gerado com `terraform plan`. Não há confirmação de provisionamento com `apply`. OPNsense e conexão híbrida Proxmox–AWS seguem em desenvolvimento.
 
 ## Arquitetura atual (simplificada)
 
@@ -46,7 +46,7 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - **Automação de configuração:** Ansible Core, inventário, playbooks, SSH por chave e Nginx remoto
 - **Segmentação e segurança:** OPNsense, bridges Linux, VLAN-aware, interfaces WAN/LAN
 - **Templates:** Jinja2 e idempotência Ansible
-- **Cloud e IaC (preparação):** AWS CLI com autenticação validada em `us-east-1`; Terraform instalado; orçamento de gastos configurado. Integração híbrida ainda pendente.
+- **Cloud e IaC (em desenvolvimento):** AWS CLI autenticado, Terraform 1.17.2 instalado, configuração validada e plano de subnet gerado. A região do plano precisa ser reconciliada com a do perfil AWS. Não há `apply` confirmado; integração híbrida pendente.
 - **Próximos estudos:** monitoramento, provisionamento seguro com Terraform, integração AWS e validação de segmentação.
 
 ## Documentação
@@ -64,6 +64,7 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 | [Ansible e Nginx remoto](docs/09-ansible-nginx.md) | Automação validada em segunda VM Ubuntu e HTTP 200 OK |
 | [Segmentação e OPNsense](docs/10-segmentacao-opnsense.md) | Bridges, VM 103 e validações pendentes de firewall |
 | [AWS e infraestrutura híbrida](docs/11-aws-fundamentos-infra-hibrida.md) | CLI, autenticação, Terraform, custos e plano de integração |
+| [Terraform e plano de subnet](docs/12-terraform-planejamento-subnet.md) | `validate`, `plan`, CIDR 10.20.20.0/24 e checagem de região |
 
 ## Evolução — novembro de 2026
 
@@ -88,6 +89,13 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - Terraform **1.17.2** instalado no Ubuntu Server.
 - AWS Free Plan com alerta/orçamento `AWS-LAB-ZERO-SPEND` e consulta de custo zerado em novembro no momento registrado.
 - **Não implementado:** conexão privada, VPN ou roteamento do homelab Proxmox para uma VPC na AWS.
+
+## Evolução de IaC — 29/11 a 01/12/2026
+
+- Terraform `validate`: configuração válida.
+- Terraform `plan`: proposta de criação da subnet privada `10.20.20.0/24` em `us-east-2a`.
+- Região do perfil AWS registrada como `us-east-1`: configuração efetiva do provider requer revisão.
+- **Ainda não comprovado:** `terraform apply`, subnet criada na conta AWS ou conexão híbrida funcional.
 
 ## Como ler este projeto
 
