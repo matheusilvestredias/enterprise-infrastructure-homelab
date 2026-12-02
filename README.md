@@ -6,7 +6,7 @@
 
 Este repositório documenta a construção progressiva de um ambiente de estudo com servidor físico, **Proxmox VE**, **Ubuntu Server** e **Docker**. O objetivo é demonstrar competências práticas de administração de sistemas, troubleshooting e documentação técnica.
 
-**Status:** em desenvolvimento. **Última atualização (01/12/2026):** configuração Terraform validada com `terraform validate` e plano de criação de sub-rede AWS (10.20.20.0/24) gerado com `terraform plan`. Não há confirmação de provisionamento com `apply`. OPNsense e conexão híbrida Proxmox–AWS seguem em desenvolvimento.
+**Status:** em desenvolvimento. **Última atualização (02/12/2026):** VPC e sub-redes AWS provisionadas com Terraform, tabelas de rotas aplicadas e NACLs associadas, com consultas AWS CLI. OPNsense testado com bloqueio de acesso à rede de gerenciamento e exceção SSH autorizada. Conexão privada Proxmox–AWS ainda não realizada.
 
 ## Arquitetura atual (simplificada)
 
@@ -46,7 +46,7 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - **Automação de configuração:** Ansible Core, inventário, playbooks, SSH por chave e Nginx remoto
 - **Segmentação e segurança:** OPNsense, bridges Linux, VLAN-aware, interfaces WAN/LAN
 - **Templates:** Jinja2 e idempotência Ansible
-- **Cloud e IaC (em desenvolvimento):** AWS CLI autenticado, Terraform 1.17.2 instalado, configuração validada e plano de subnet gerado. A região do plano precisa ser reconciliada com a do perfil AWS. Não há `apply` confirmado; integração híbrida pendente.
+- **Cloud e IaC (implantado parcialmente):** AWS CLI e Terraform; VPC `10.20.0.0/16`, subnets `10.20.10.0/24` e `10.20.20.0/24`, tabelas de rotas e NACLs associadas em `us-east-2`. VPN híbrida, regras AWS e saída à Internet ainda requerem validação.
 - **Próximos estudos:** monitoramento, provisionamento seguro com Terraform, integração AWS e validação de segmentação.
 
 ## Documentação
@@ -64,7 +64,9 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 | [Ansible e Nginx remoto](docs/09-ansible-nginx.md) | Automação validada em segunda VM Ubuntu e HTTP 200 OK |
 | [Segmentação e OPNsense](docs/10-segmentacao-opnsense.md) | Bridges, VM 103 e validações pendentes de firewall |
 | [AWS e infraestrutura híbrida](docs/11-aws-fundamentos-infra-hibrida.md) | CLI, autenticação, Terraform, custos e plano de integração |
-| [Terraform e plano de subnet](docs/12-terraform-planejamento-subnet.md) | `validate`, `plan`, CIDR 10.20.20.0/24 e checagem de região |
+| [Terraform e plano de subnet](docs/12-terraform-planejamento-subnet.md) | Histórico da fase de planejamento e posterior aplicação |
+| [VPC, subnets, rotas e NACLs AWS](docs/13-aws-vpc-subnets-rotas-acls.md) | Recursos criados, associações verificadas e próximos testes |
+| [Políticas de firewall OPNsense](docs/14-opnsense-politicas-validacao.md) | Bloqueios e exceção SSH validados em testes |
 
 ## Evolução — novembro de 2026
 
@@ -97,6 +99,12 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - Região do perfil AWS registrada como `us-east-1`: configuração efetiva do provider requer revisão.
 - **Ainda não comprovado:** `terraform apply`, subnet criada na conta AWS ou conexão híbrida funcional.
 
+## Atualização técnica — 02/12/2026
+
+- AWS em `us-east-2`: VPC e duas sub-redes criadas por Terraform; tabelas de rotas públicas/privadas associadas (apenas rota local comprovada); NACLs pública e privada associadas e consultadas pela AWS CLI.
+- OPNsense: bloqueio ICMP da LAN de testes para gerenciamento observado nos logs, exceção SSH verificada e teste HTTPS externo bem-sucedido.
+- **Ainda pendente:** comprovar regras de entrada/saída AWS, gateway de Internet, VPN Proxmox–AWS e eventual acesso remoto entre ambientes.
+
 ## Como ler este projeto
 
 Cada documento separa **atividade realizada**, **verificação** e **próximas atividades**. Comandos são acompanhados de explicações, mas devem ser adaptados ao próprio ambiente antes de executar.
@@ -111,4 +119,4 @@ Projeto de estudos e portfólio técnico de **Matheus Silvestre de Oliveira Dias
 
 ---
 
-*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS CLI and Terraform prepared; future phases include monitoring, cloud provisioning and hybrid connectivity.*
+*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS networking provisioned through Terraform (VPC, subnets, route tables, NACL associations), OPNsense firewall policies tested; private hybrid connectivity is a future phase.*
