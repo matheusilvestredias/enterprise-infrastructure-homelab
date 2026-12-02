@@ -1,7 +1,7 @@
 # 11 — AWS: preparação para infraestrutura híbrida
 
-**Atualização:** 29/11/2026  
-**Status:** conta, acesso via AWS CLI e ferramentas locais preparados. **A conexão operacional entre o homelab Proxmox e recursos AWS ainda não foi implementada/validada.**
+**Atualização:** 02/12/2026  
+**Status:** conta e ferramentas preparadas; VPC, subnets, route tables e associações NACL **criadas/consultadas posteriormente**. **A conexão operacional Proxmox–AWS continua pendente.** Veja [etapa 13](13-aws-vpc-subnets-rotas-acls.md).
 
 ## Objetivo
 
@@ -55,7 +55,9 @@ aws sts get-caller-identity --profile lab-aws
 - [x] Instalar Terraform.
 - [x] Configurar mecanismo de alerta/orçamento de custos.
 - [ ] Fazer inventário seguro dos serviços e permissões AWS disponíveis.
-- [ ] Projetar VPC, sub-redes e grupos de segurança, antes de qualquer provisionamento.
+- [x] Provisionar VPC e duas sub-redes em `us-east-2`.
+- [x] Criar e associar tabelas de rotas às subnets; confirmar associações de NACL.
+- [ ] Auditar regras de Security Groups, NACL e rotas externas.
 - [ ] Validar limites, créditos e custo estimado antes de criar recursos.
 - [ ] Criar módulos Terraform de exemplo com variáveis sem segredos e revisão prévia.
 - [ ] Implementar e testar integração segura entre o laboratório local e a AWS.
