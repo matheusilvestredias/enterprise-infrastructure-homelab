@@ -1,7 +1,7 @@
 # 10 — Segmentação de rede e implantação inicial do OPNsense
 
-**Atualização:** 29/11/2026  
-**Status:** infraestrutura de bridges preparada; segmentação, firewall e NAT ainda pendentes de validação completa.
+**Atualização:** 02/12/2026  
+**Status:** bridges e interfaces preparadas; políticas de bloqueio LAN→gerenciamento, exceção SSH e HTTPS externo testadas em 01/12. Validação abrangente de NAT, DNS e VPN ainda pendente. Veja [testes de firewall](14-opnsense-politicas-validacao.md).
 
 ## Objetivo
 
@@ -49,9 +49,9 @@ qm config 103
 
 ## Próximas validações
 
-- [ ] Confirmar a instalação e o boot do OPNsense.
+- [x] Confirmar inicialização e funcionamento do OPNsense em testes de firewall.
 - [ ] Verificar WAN e LAN, endereçamento e roteamento.
-- [ ] Criar regras de firewall explícitas e testar tráfego permitido/bloqueado.
+- [x] Testar regra de bloqueio LAN→gerenciamento e exceção SSH (01/12); auditoria das demais regras pendente.
 - [ ] Testar NAT e DNS entre os segmentos previstos.
 - [ ] Documentar a configuração de VLANs reais, se implantadas.
 - [ ] Publicar evidências sem IPs reais, MACs, credenciais ou chaves.
