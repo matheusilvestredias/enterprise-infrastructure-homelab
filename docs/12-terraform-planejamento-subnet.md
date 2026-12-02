@@ -1,7 +1,7 @@
 # 12 — Terraform: validação de configuração de rede AWS
 
-**Última atualização:** 01/12/2026  
-**Situação:** configuração local validada e plano gerado; criação de recursos AWS **não confirmada**.
+**Última atualização:** 02/12/2026  
+**Situação:** fase histórica de validação e planejamento; **a criação posterior de VPC, subnets e route tables foi confirmada**. Veja [documentação atual](13-aws-vpc-subnets-rotas-acls.md).
 
 ## Objetivo
 
@@ -22,7 +22,7 @@ Preparar um experimento de Infrastructure as Code (IaC) com Terraform, definindo
 3. O trecho do plano indicou bloco CIDR **10.20.20.0/24** para a subnet e zona de disponibilidade **us-east-2a**.
 4. O plano também consultou `data.aws_caller_identity.atual`, que obteve retorno da AWS.
 
-**Distinção essencial:** `terraform plan` é uma simulação das alterações, não a criação de recursos. **Não há evidência suficiente de `terraform apply` bem-sucedido nem de uma subnet efetivamente provisionada.**
+**Distinção essencial:** `terraform plan` simula alterações. Posteriormente, aplicações Terraform foram executadas e consultas AWS confirmaram VPC, subnets e route tables; consulte [etapa 13](13-aws-vpc-subnets-rotas-acls.md).
 
 ### Ponto de atenção: região
 
@@ -64,7 +64,7 @@ Não incluir em arquivos públicos: identificadores completos de conta/STS, toke
 - [x] AWS CLI instalado e sessão AWS validada.
 - [x] Terraform instalado e `terraform validate` concluído com sucesso.
 - [x] `terraform plan` executado e subnet privada planejada.
-- [ ] Conferir discrepância entre `us-east-1` e `us-east-2a`.
+- [x] Confirmar que os recursos da etapa de VPC estão em `us-east-2` (zona `us-east-2a`); o perfil CLI teve configuração anterior em `us-east-1`.
 - [ ] Revisar a VPC, associações, rotas, regras e custos de toda a infraestrutura prevista.
-- [ ] Confirmar a criação real de recursos com evidências de `apply` e consultas na AWS (se autorizado e compatível com os limites financeiros).
+- [x] Confirmar a criação de VPC, duas subnets e tabelas de rotas por `apply` e consultas AWS CLI.
 - [ ] Validar conectividade entre a AWS e o laboratório Proxmox; esta etapa ainda **não foi concluída**.
