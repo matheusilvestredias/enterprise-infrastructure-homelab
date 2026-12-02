@@ -15,7 +15,11 @@
 - [x] VM102 ubuntu-server-03 criada e VM103 OPNsense iniciada
 - [x] AWS CLI 2.42.5 e autenticação AWS STS com perfil lab-aws (região us-east-1)
 - [x] Terraform 1.17.2 instalado no Ubuntu Server
-- [x] `terraform validate` aprovado e `terraform plan` com subnet privada 10.20.20.0/24 proposta (29/11)
+- [x] `terraform validate` e `terraform plan` aprovados (29/11)
+- [x] `terraform apply` criou VPC `10.20.0.0/16` e duas subnets (30/11)
+- [x] Route tables pública/privada e associações criadas por Terraform (02/12)
+- [x] NACLs pública e privada com associações às respectivas subnets verificadas pela AWS CLI (02/12)
+- [x] OPNsense: política BLOCK_LAN_TO_MANAGEMENT e exceção SSH comprovadas em testes (01/12)
 - [x] AWS Free Plan e orçamento de alerta AWS-LAB-ZERO-SPEND configurados
 - [x] Ansible Core 2.16.3 e SSH por chave para segunda VM Ubuntu Server (13/11/2026)
 - [x] Playbook Ansible de instalação do Nginx executado sem falhas; HTTP 200 OK validado
@@ -31,10 +35,13 @@
 - [x] Executar/validar página HTML personalizada com template Jinja2 no Nginx
 - [x] Confirmar idempotência do playbook (changed=0 na reexecução observada)
 - [ ] Publicar código Ansible revisado e ampliar automações
-- [ ] Verificar a região efetiva do provider AWS (`us-east-1` no perfil vs `us-east-2a` no plano)
-- [ ] Executar `terraform apply` somente após revisão de custos, região e permissões; confirmar recursos criados (ainda não validado)
-- [ ] Concluir instalação/configuração do OPNsense e comprovar regras, NAT, roteamento e DNS
-- [ ] Projetar e provisionar serviços AWS após revisão de permissões e custos
+- [x] Região dos recursos AWS confirmada como `us-east-2` (zona `us-east-2a`)
+- [x] Aplicações Terraform e existência de VPC/subnets/route tables confirmadas
+- [ ] Auditar regras das NACLs e Security Groups
+- [ ] Verificar Internet Gateway, roteamento público e custos antes de provisionar novos recursos
+- [x] OPNsense: teste pontual de bloqueio LAN→gerenciamento, exceção SSH e HTTPS externo
+- [ ] Auditar regras, DNS e NAT do OPNsense em todos os segmentos
+- [ ] Testar políticas de segurança, gateway e conectividade real da AWS; revisar custos de novos recursos
 - [ ] Validar integração híbrida entre Proxmox e AWS (ainda não implantada)
 - [ ] Diagramas revisados e portfólio de publicações no LinkedIn
 
