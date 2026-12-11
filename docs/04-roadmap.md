@@ -37,11 +37,18 @@
 - [ ] Publicar código Ansible revisado e ampliar automações
 - [x] Região dos recursos AWS confirmada como `us-east-2` (zona `us-east-2a`)
 - [x] Aplicações Terraform e existência de VPC/subnets/route tables confirmadas
-- [ ] Auditar regras das NACLs e Security Groups
-- [ ] Verificar Internet Gateway, roteamento público e custos antes de provisionar novos recursos
+- [x] Regras específicas WireGuard no Security Group e NACL aplicadas por Terraform (11/12); auditoria completa ainda pendente
+- [x] Último `terraform plan` sem alterações após as regras WireGuard
+- [x] WireGuard instalado no Ubuntu local, com chaves e `wg0.conf` preparados (interface inativa)
+- [ ] Auditar as demais regras das NACLs e Security Groups
+- [x] Internet Gateway e rota pública `0.0.0.0/0` para IGW confirmados na AWS
+- [ ] Estimar custos e validar a configuração da futura EC2 WireGuard antes da criação
 - [x] OPNsense: teste pontual de bloqueio LAN→gerenciamento, exceção SSH e HTTPS externo
 - [ ] Auditar regras, DNS e NAT do OPNsense em todos os segmentos
 - [ ] Testar políticas de segurança, gateway e conectividade real da AWS; revisar custos de novos recursos
+- [ ] Provisionar EC2 WireGuard `t3.micro` (Ubuntu 24.04, 8 GiB) — **não criada**
+- [ ] Configurar peer AWS, ativar `wg0` local e testar handshake 10.30.0.2 ↔ 10.30.0.1
+- [ ] Revisar roteamento, forwarding, source/destination check e segurança da VPN
 - [ ] Validar integração híbrida entre Proxmox e AWS (ainda não implantada)
 - [ ] Diagramas revisados e portfólio de publicações no LinkedIn
 
