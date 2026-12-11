@@ -6,7 +6,7 @@
 
 Este repositório documenta a construção progressiva de um ambiente de estudo com servidor físico, **Proxmox VE**, **Ubuntu Server** e **Docker**. O objetivo é demonstrar competências práticas de administração de sistemas, troubleshooting e documentação técnica.
 
-**Status:** em desenvolvimento. **Última atualização (02/12/2026):** VPC e sub-redes AWS provisionadas com Terraform, tabelas de rotas aplicadas e NACLs associadas, com consultas AWS CLI. OPNsense testado com bloqueio de acesso à rede de gerenciamento e exceção SSH autorizada. Conexão privada Proxmox–AWS ainda não realizada.
+**Status:** em desenvolvimento. **Última atualização (11/12/2026):** Internet Gateway e rota pública AWS ativos; regras de Security Group/NACL para WireGuard aplicadas via Terraform, último `terraform plan` sem mudanças. WireGuard instalado e configurado inicialmente no Ubuntu local, mas `wg0` inativo. **Instância EC2 e túnel VPN ainda não criados.**
 
 ## Arquitetura atual (simplificada)
 
@@ -46,7 +46,7 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - **Automação de configuração:** Ansible Core, inventário, playbooks, SSH por chave e Nginx remoto
 - **Segmentação e segurança:** OPNsense, bridges Linux, VLAN-aware, interfaces WAN/LAN
 - **Templates:** Jinja2 e idempotência Ansible
-- **Cloud e IaC (implantado parcialmente):** AWS CLI e Terraform; VPC `10.20.0.0/16`, subnets `10.20.10.0/24` e `10.20.20.0/24`, tabelas de rotas e NACLs associadas em `us-east-2`. VPN híbrida, regras AWS e saída à Internet ainda requerem validação.
+- **Cloud e IaC (em desenvolvimento):** AWS CLI e Terraform; VPC `10.20.0.0/16`, subnets `10.20.10.0/24` e `10.20.20.0/24`, Internet Gateway e rota pública, tabelas e regras SG/NACL para UDP 51820 em `us-east-2`. WireGuard local preparado, **EC2/túnel VPN ainda pendentes**.
 - **Próximos estudos:** monitoramento, provisionamento seguro com Terraform, integração AWS e validação de segmentação.
 
 ## Documentação
@@ -67,6 +67,7 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 | [Terraform e plano de subnet](docs/12-terraform-planejamento-subnet.md) | Histórico da fase de planejamento e posterior aplicação |
 | [VPC, subnets, rotas e NACLs AWS](docs/13-aws-vpc-subnets-rotas-acls.md) | Recursos criados, associações verificadas e próximos testes |
 | [Políticas de firewall OPNsense](docs/14-opnsense-politicas-validacao.md) | Bloqueios e exceção SSH validados em testes |
+| [AWS e WireGuard — preparação](docs/15-wireguard-aws-preparacao.md) | IGW, rota pública, SG/NACL, WireGuard local e próximos passos da EC2 |
 
 ## Evolução — novembro de 2026
 
@@ -105,6 +106,13 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - OPNsense: bloqueio ICMP da LAN de testes para gerenciamento observado nos logs, exceção SSH verificada e teste HTTPS externo bem-sucedido.
 - **Ainda pendente:** comprovar regras de entrada/saída AWS, gateway de Internet, VPN Proxmox–AWS e eventual acesso remoto entre ambientes.
 
+## Atualização técnica — 11/12/2026
+
+- Internet Gateway na VPC AWS associado e rota `0.0.0.0/0` ativa na tabela pública.
+- Security Group `SG-SERVIDORES-LAB` e NACL com regras UDP para WireGuard restritas ao IPv4 público autorizado do laboratório (/32); Terraform aplicado e último plano sem mudanças.
+- WireGuard instalado no Ubuntu local, configuração `wg0.conf` preparada com permissões restritas; interface `wg0` inativa.
+- **Pendente:** criar EC2 `t3.micro` (Ubuntu 24.04, disco 8 GiB), configurar peer `10.30.0.1`, ativar peer local `10.30.0.2`, estabelecer e testar a VPN, revisar custos.
+
 ## Como ler este projeto
 
 Cada documento separa **atividade realizada**, **verificação** e **próximas atividades**. Comandos são acompanhados de explicações, mas devem ser adaptados ao próprio ambiente antes de executar.
@@ -119,4 +127,4 @@ Projeto de estudos e portfólio técnico de **Matheus Silvestre de Oliveira Dias
 
 ---
 
-*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS networking provisioned through Terraform (VPC, subnets, route tables, NACL associations), OPNsense firewall policies tested; private hybrid connectivity is a future phase.*
+*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS networking provisioned through Terraform (VPC, subnets, route tables, NACL associations), OPNsense firewall policies tested; Internet Gateway and WireGuard firewall rules configured through Terraform; local WireGuard setup prepared, EC2 peer and hybrid VPN not deployed.*
