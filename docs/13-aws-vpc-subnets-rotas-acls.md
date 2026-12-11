@@ -91,3 +91,7 @@ aws ec2 describe-network-acls --filters Name=vpc-id,Values=vpc-0083b32cb36c90903
 - [ ] Identificar gateways, rotas e eventual saída para a Internet; não criar recursos com custo sem revisão.
 - [ ] Verificar o estado Terraform real e preservá-lo fora do GitHub público.
 - [ ] Implementar e testar conexão segura da AWS com o Proxmox.
+
+## Atualização posterior — 11/12/2026
+
+**Este capítulo preserva o histórico de 02/12.** Depois daquela inspeção, o Internet Gateway foi associado à VPC e a rota pública `0.0.0.0/0` para o IGW foi confirmada como ativa. Também foram aplicadas regras específicas de WireGuard em Security Group e NACL via Terraform, com último `terraform plan` sem mudanças. **Nenhuma instância EC2 WireGuard ou túnel ativo foi confirmado.** O estado mais recente, as restrições e as próximas etapas estão em [15 — Preparação WireGuard na AWS](15-wireguard-aws-preparacao.md).
