@@ -6,7 +6,7 @@
 
 Este repositório documenta a construção progressiva de um ambiente de estudo com servidor físico, **Proxmox VE**, **Ubuntu Server** e **Docker**. O objetivo é demonstrar competências práticas de administração de sistemas, troubleshooting e documentação técnica.
 
-**Status:** em desenvolvimento. **Última atualização (11/12/2026):** Internet Gateway e rota pública AWS ativos; regras de Security Group/NACL para WireGuard aplicadas via Terraform, último `terraform plan` sem mudanças. WireGuard instalado e configurado inicialmente no Ubuntu local, mas `wg0` inativo. **Instância EC2 e túnel VPN ainda não criados.**
+**Status:** em desenvolvimento. **Última atualização (17/12/2026):** Zabbix integrado a três VMs Ubuntu e ao Proxmox VE via API/PVEAuditor, com dashboard de métricas e estados de seis VMs do laboratório. O template HTTP coletou 110/112 itens; dois itens precisam de investigação. A implantação AWS WireGuard continua na fase de preparação, sem EC2 ou túnel confirmado.
 
 ## Arquitetura atual (simplificada)
 
@@ -47,7 +47,8 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - **Segmentação e segurança:** OPNsense, bridges Linux, VLAN-aware, interfaces WAN/LAN
 - **Templates:** Jinja2 e idempotência Ansible
 - **Cloud e IaC (em desenvolvimento):** AWS CLI e Terraform; VPC `10.20.0.0/16`, subnets `10.20.10.0/24` e `10.20.20.0/24`, Internet Gateway e rota pública, tabelas e regras SG/NACL para UDP 51820 em `us-east-2`. WireGuard local preparado, **EC2/túnel VPN ainda pendentes**.
-- **Próximos estudos:** monitoramento, provisionamento seguro com Terraform, integração AWS e validação de segmentação.
+- **Monitoramento (em funcionamento):** Zabbix Server, três Ubuntu monitorados (VMs 100/101/102), Proxmox VE by HTTP via API/PVEAuditor, CPU/RAM/filesystem/estado das VMs e dashboards (110/112 itens coletados).
+- **Próximos estudos:** auditoria dos dois itens restantes do template Zabbix, testes de alertas, provisionamento seguro AWS e integração híbrida.
 
 ## Documentação
 
@@ -68,6 +69,7 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 | [VPC, subnets, rotas e NACLs AWS](docs/13-aws-vpc-subnets-rotas-acls.md) | Recursos criados, associações verificadas e próximos testes |
 | [Políticas de firewall OPNsense](docs/14-opnsense-politicas-validacao.md) | Bloqueios e exceção SSH validados em testes |
 | [AWS e WireGuard — preparação](docs/15-wireguard-aws-preparacao.md) | IGW, rota pública, SG/NACL, WireGuard local e próximos passos da EC2 |
+| [Zabbix e Proxmox — monitoramento](docs/16-zabbix-proxmox-monitoramento.md) | Três Ubuntu, API Proxmox, dashboard e 110/112 itens monitorados |
 
 ## Evolução — novembro de 2026
 
@@ -113,6 +115,13 @@ Histórico anterior: Nginx e Apache em containers independentes (outubro/2026).
 - WireGuard instalado no Ubuntu local, configuração `wg0.conf` preparada com permissões restritas; interface `wg0` inativa.
 - **Pendente:** criar EC2 `t3.micro` (Ubuntu 24.04, disco 8 GiB), configurar peer `10.30.0.1`, ativar peer local `10.30.0.2`, estabelecer e testar a VPN, revisar custos.
 
+## Atualização técnica — 15–17/12/2026
+
+- Zabbix Server reorganizado no laboratório e **três VMs Ubuntu** apresentando indicador ZBX verde (VMs 100, 101 e 102).
+- Integração **Proxmox VE by HTTP** via API/PVEAuditor funcionando, com **110 de 112 itens** coletados, incluindo CPU, RAM, filesystem raiz e estado das VMs.
+- Dashboard criado com gráficos e alertas; **seis VMs dentro do escopo** do projeto registradas em `running`. Uma VM fora do laboratório (201) foi desconsiderada da análise.
+- **Pendente:** investigar os dois itens não coletados e provar os disparos e recuperações de alertas com testes controlados.
+
 ## Como ler este projeto
 
 Cada documento separa **atividade realizada**, **verificação** e **próximas atividades**. Comandos são acompanhados de explicações, mas devem ser adaptados ao próprio ambiente antes de executar.
@@ -127,4 +136,4 @@ Projeto de estudos e portfólio técnico de **Matheus Silvestre de Oliveira Dias
 
 ---
 
-*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS networking provisioned through Terraform (VPC, subnets, route tables, NACL associations), OPNsense firewall policies tested; Internet Gateway and WireGuard firewall rules configured through Terraform; local WireGuard setup prepared, EC2 peer and hybrid VPN not deployed.*
+*Documentation in Portuguese. English summary: A practical infrastructure homelab featuring Proxmox, Ubuntu Server, Linux administration, SSH, Docker Compose, Flask, PostgreSQL and persistent volumes; Ansible automation across two Ubuntu VMs; AWS networking provisioned through Terraform (VPC, subnets, route tables, NACL associations), OPNsense firewall policies tested; Internet Gateway and WireGuard firewall rules configured through Terraform; local WireGuard setup prepared, EC2 peer and hybrid VPN not deployed; Zabbix monitors three Ubuntu hosts and Proxmox VE through HTTP API with a dashboard.*
