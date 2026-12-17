@@ -23,6 +23,9 @@
 - [x] AWS Free Plan e orçamento de alerta AWS-LAB-ZERO-SPEND configurados
 - [x] Ansible Core 2.16.3 e SSH por chave para segunda VM Ubuntu Server (13/11/2026)
 - [x] Playbook Ansible de instalação do Nginx executado sem falhas; HTTP 200 OK validado
+- [x] Zabbix Server monitorando três Ubuntu (VMs 100/101/102; ZBX verde) em 15/12
+- [x] Proxmox VE by HTTP integrado à API via PVEAuditor (110/112 itens coletados) em 16/12
+- [x] Dashboard Zabbix com métricas CPU, RAM, filesystem, status de seis VMs do laboratório e indicadores de alertas
 
 ## Próximas etapas (não concluídas)
 
@@ -30,7 +33,9 @@
 - [ ] Validar healthchecks e ordem de dependências dos serviços
 - [ ] Comprovar persistência do PostgreSQL e procedimento de backup/restauração
 - [ ] Ampliar testes e evidências do Docker Compose
-- [ ] Monitoramento de hosts e serviços (Zabbix/Prometheus/Grafana — escolha pendente)
+- [ ] Investigar os 2 itens não coletados pelo template Proxmox VE by HTTP
+- [ ] Testar disparo/recuperação de alertas Zabbix em cenários controlados
+- [ ] Definir e revisar políticas de retenção e histórico de monitoramento
 - [ ] Revisar e publicar playbook real e inventário sanitizado do Ansible
 - [x] Executar/validar página HTML personalizada com template Jinja2 no Nginx
 - [x] Confirmar idempotência do playbook (changed=0 na reexecução observada)
